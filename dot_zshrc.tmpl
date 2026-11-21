@@ -73,10 +73,11 @@ ZSH_TMUX_AUTOSTART={{ .omz.tmux_autostart | quote }}
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
+plugins=(git ssh rsync chezmoi zsh-syntax-highlighting ansible)
 {{- if eq .chezmoi.os "darwin" }}
-plugins=(git macos ssh rsync chezmoi zsh-syntax-highlighting)
+plugins+=(macos)
 {{- else if eq .chezmoi.os "linux" }}
-plugins=(git debian ssh rsync chezmoi zsh-syntax-highlighting tmux)
+plugins+=(debian tmux)
 {{- end }}
 
 source $ZSH/oh-my-zsh.sh
